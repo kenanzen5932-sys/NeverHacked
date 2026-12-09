@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100b19">
+  <meta name="description" content="ARSENİK NEVER profil analiz arayüzü">
+  <title>ARSENİK | NEVER PROFILE ANALYZER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ARSENİK ana sayfa">
+        <span class="brand-mark">A<span>.</span></span>
+        <span><strong>ARSENİK</strong><small>NEVER PROFILE ANALYZER</small></span>
+      </a>
+      <div class="status"><i></i> SYSTEM ONLINE</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span></span> PROFILE INTELLIGENCE INTERFACE</div>
+      <h1>NEVER <em>ANALYZER</em></h1>
+      <p class="subtitle">Hedef MID numarasını gir ve erişime açık profil bilgilerini tek ekranda görüntüle.</p>
+
+      <form id="searchForm" class="search-card">
+        <label for="midInput">HEDEF MID</label>
+        <div class="input-row">
+          <div class="input-wrap"><span class="hash">#</span><input id="midInput" name="mid" inputmode="numeric" autocomplete="off" placeholder="MID numarasını gir..." maxlength="20" required></div>
+          <button id="searchButton" type="submit"><span class="button-text">PROFİLİ ANALİZ ET</span><span class="spinner"></span><span class="arrow">↗</span></button>
+        </div>
+        <div class="form-foot"><span>● API bağlantısı hazır</span><span>Yalnızca sayısal MID</span></div>
+      </form>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="results" class="results" hidden>
+      <div class="result-heading"><div><div class="eyebrow">ANALYSIS OUTPUT</div><h2>Profil sonuçları</h2></div><span id="resultMid" class="mid-pill"></span></div>
+      <div class="profile-banner">
+        <div class="avatar" id="avatar"><span>N</span></div>
+        <div class="profile-name"><h3 id="nickname">-</h3><p id="description">Açıklama bulunmuyor.</p><span id="onlineBadge" class="online-badge">DURUM BİLİNMİYOR</span></div>
+      </div>
+      <div class="section-title">TEMEL PROFİL</div>
+      <div class="data-grid" id="basicGrid"></div>
+      <div class="section-title">SOSYAL İSTATİSTİKLER</div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="section-title">AKTİF ODA</div>
+      <div class="data-grid" id="roomGrid"></div>
+      <div class="section-title">MEDYA</div>
+      <div class="media-grid" id="mediaGrid"></div>
+      <div class="section-title">DİĞER AÇIK PROFİL ALANLARI</div>
+      <pre id="otherData" class="other-data"></pre>
+      <p class="privacy-note">Gizlilik: Oturum IP'leri, cihaz kimlikleri ve giriş geçmişi bu arayüzde gösterilmez.</p>
+    </section>
+
+    <footer><span>ARSENİK <b>×</b> NEVER</span><span>PROFILE ANALYZER <i>•</i> v1.0</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
